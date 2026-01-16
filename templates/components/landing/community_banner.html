@@ -1,0 +1,22 @@
+{% load static %}
+
+<section class="relative w-full h-96 overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+        <img 
+            src="{% static 'images/communityImg.png' %}" 
+            alt="Vibrant Community" 
+            class="w-full h-full object-cover"
+        >
+        <!-- Overlay for text readability -->
+        <div class="absolute inset-0 bg-black/30"></div>
+    </div>
+    
+    <!-- Overlay Text -->
+    <div class="absolute inset-0 flex items-start justify-start p-8 sm:p-12 lg:p-16">
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-white drop-shadow-lg">
+            Vibrant Community
+        </h2>
+    </div>
+</section>
+

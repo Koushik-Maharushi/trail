@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ARRIVIO - Move-in Ready Housing for Internationals{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forestGreen: '#2F5D50',
+                        warmSand: '#EDE6DA',
+                        softWhite: '#FAFAF8',
+                        charcoal: '#2B2B2B',
+                        earthBrown: '#5A4634',
+                        mutedGold: '#C6A45E',
+                    },
+                    fontFamily: {
+                        heading: ['IBM Plex Sans', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+        body {
+            background-color: #FAFAF8;
+            color: #2B2B2B;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+    </style>
+    
+    {% block extra_css %}
+    <!-- Leaflet CSS (loaded conditionally for pages that need maps) -->
+    {% endblock %}
+</head>
+<body class="min-h-screen flex flex-col bg-softWhite text-charcoal font-body">
+    {% include 'components/layout/navbar.html' %}
+    
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'components/layout/footer.html' %}
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

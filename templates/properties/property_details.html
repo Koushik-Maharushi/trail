@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Back Button -->
+        <a href="{% url 'properties:search' %}" class="inline-flex items-center gap-2 text-charcoal/70 hover:text-forestGreen transition-colors mb-6">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            <span>Back to Search</span>
+        </a>
+
+        <!-- Image Gallery -->
+        <div class="bg-warmSand rounded-lg h-96 mb-8 flex items-center justify-center overflow-hidden">
+            {% if property.images.first %}
+                <img src="{{ property.images.first.image.url }}" alt="{{ property.title }}" class="w-full h-full object-cover">
+            {% else %}
+                <svg class="text-forestGreen/30 w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+            {% endif %}
+        </div>
+
+        <!-- Property Info -->
+        <div class="bg-white rounded-lg border border-warmSand/50 p-8 mb-8">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <svg class="text-forestGreen w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <h1 class="text-2xl sm:text-3xl font-heading font-bold text-forestGreen">
+                            {{ property.location }}
+                        </h1>
+                    </div>
+                    <p class="text-charcoal/70">{{ property.address }}</p>
+                </div>
+                {% if property.verified %}
+                    <div class="mt-4 sm:mt-0 bg-forestGreen text-white px-4 py-2 rounded-full flex items-center gap-2 text-sm font-medium">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Verified
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Price -->
+            <div class="mb-6 pb-6 border-b border-warmSand/50">
+                <span class="text-4xl font-heading font-bold text-forestGreen">
+                    €{{ property.price|floatformat:0 }}
+                </span>
+                <span class="text-charcoal/70 ml-2">/month</span>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-6">
+                <h2 class="font-heading font-semibold text-earthBrown text-lg mb-3">
+                    About This Property
+                </h2>
+                <p class="text-charcoal/80 leading-relaxed">
+                    {{ property.description }}
+                </p>
+            </div>
+
+            <!-- Amenities -->
+            <div class="mb-8">
+                <h2 class="font-heading font-semibold text-earthBrown text-lg mb-4">
+                    Amenities
+                </h2>
+                <div class="flex flex-wrap gap-4">
+                    {% if property.wifi %}
+                        <div class="flex items-center gap-2 bg-warmSand/50 px-4 py-2 rounded-lg">
+                            <svg class="w-5 h-5 text-forestGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                            </svg>
+                            <span class="text-charcoal font-medium">Wifi</span>
+                        </div>
+                    {% endif %}
+                    {% if property.furnished %}
+                        <div class="flex items-center gap-2 bg-warmSand/50 px-4 py-2 rounded-lg">
+                            <svg class="w-5 h-5 text-forestGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                            <span class="text-charcoal font-medium">Furnished</span>
+                        </div>
+                    {% endif %}
+                    {% if property.parking %}
+                        <div class="flex items-center gap-2 bg-warmSand/50 px-4 py-2 rounded-lg">
+                            <svg class="w-5 h-5 text-forestGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-charcoal font-medium">Parking</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button class="flex-1 px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-forestGreen text-white hover:bg-forestGreen/90 focus:ring-2 focus:ring-forestGreen">
+                    Book This Property
+                </button>
+                <button class="flex-1 px-6 py-3 rounded-lg font-medium transition-all duration-200 border-2 border-forestGreen text-forestGreen hover:bg-forestGreen hover:text-white focus:ring-2 focus:ring-forestGreen">
+                    Contact Us
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

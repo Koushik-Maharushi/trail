@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-softWhite">
+    <!-- Hero Section -->
+    <section class="relative bg-softWhite py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Content -->
+                <div class="z-10">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-forestGreen mb-6 leading-tight">
+                        Secure Housing for Your Global Talent
+                    </h1>
+                    <p class="text-xl text-charcoal/80 mb-8 font-body leading-relaxed">
+                        The end-to-end housing solution for international relocation. Reserve capacity in advance and eliminate the housing bottleneck for your new hires.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="px-8 py-4 text-lg rounded-lg font-medium transition-all duration-200 bg-forestGreen text-white hover:bg-forestGreen/90 focus:ring-2 focus:ring-forestGreen">
+                            Partner with Us
+                        </button>
+                        <button class="px-8 py-4 text-lg rounded-lg font-medium transition-all duration-200 border-2 border-forestGreen text-forestGreen hover:bg-forestGreen hover:text-white focus:ring-2 focus:ring-forestGreen">
+                            Download Case Study
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Image -->
+                <div class="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden">
+                    <img
+                        src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=1"
+                        alt="Professional team meeting"
+                        class="w-full h-full object-cover rounded-2xl"
+                    >
+                    <div class="absolute inset-0 bg-black/20 rounded-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem/Solution Grid -->
+    <section class="bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal mb-4">
+                    Why ARRIVIO?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Fragmented Market -->
+                <div class="bg-softWhite rounded-lg p-8 border border-warmSand/50">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-forestGreen/10 rounded-lg flex items-center justify-center">
+                            <svg class="text-forestGreen w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-charcoal/60 font-body text-sm mb-2">Problem:</p>
+                        <h3 class="font-heading font-semibold text-charcoal text-lg mb-3">
+                            Fragmented Market
+                        </h3>
+                    </div>
+                    <div>
+                        <p class="text-charcoal/60 font-body text-sm mb-2">Solution:</p>
+                        <p class="font-heading font-semibold text-forestGreen text-lg">
+                            One Verified Partner
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Language Barriers -->
+                <div class="bg-softWhite rounded-lg p-8 border border-warmSand/50">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-forestGreen/10 rounded-lg flex items-center justify-center">
+                            <svg class="text-forestGreen w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-charcoal/60 font-body text-sm mb-2">Problem:</p>
+                        <h3 class="font-heading font-semibold text-charcoal text-lg mb-3">
+                            Language Barriers
+                        </h3>
+                    </div>
+                    <div>
+                        <p class="text-charcoal/60 font-body text-sm mb-2">Solution:</p>
+                        <p class="font-heading font-semibold text-forestGreen text-lg">
+                            English-First Service
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Uncertainty -->
+                <div class="bg-softWhite rounded-lg p-8 border border-warmSand/50">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-forestGreen/10 rounded-lg flex items-center justify-center">
+                            <svg class="text-forestGreen w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-charcoal/60 font-body text-sm mb-2">Problem:</p>
+                        <h3 class="font-heading font-semibold text-charcoal text-lg mb-3">
+                            Uncertainty
+                        </h3>
+                    </div>
+                    <div>
+                        <p class="text-charcoal/60 font-body text-sm mb-2">Solution:</p>
+                        <p class="font-heading font-semibold text-forestGreen text-lg">
+                            Guaranteed Capacity
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Trust Strip -->
+    <section class="bg-warmSand/30 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-3xl font-heading font-bold text-charcoal mb-4">
+                    Trusted by 50+ Companies
+                </h2>
+                <p class="text-charcoal/70 font-body">
+                    Leading companies rely on ARRIVIO for their international relocation needs
+                </p>
+            </div>
+
+            <!-- Placeholder Logos -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-60">
+                {% for i in "123456" %}
+                    <div class="bg-white rounded-lg h-16 flex items-center justify-center border border-warmSand/50">
+                        <div class="text-charcoal/40 font-heading font-bold text-sm">
+                            Logo {{ forloop.counter }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="bg-softWhite py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal mb-4">
+                    How It Works
+                </h2>
+                <p class="text-lg text-charcoal/70 max-w-2xl mx-auto font-body">
+                    Our streamlined B2B2C model simplifies international relocation
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="relative">
+                    <div class="bg-white rounded-lg p-8 border border-warmSand/50 h-full">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="text-3xl font-heading font-bold text-mutedGold">01</span>
+                            <div class="flex-1">
+                                <h3 class="font-heading font-semibold text-charcoal text-xl mb-3">
+                                    You reserve capacity
+                                </h3>
+                                <p class="text-charcoal/70 font-body leading-relaxed">
+                                    Secure housing blocks for your upcoming relocations in advance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative">
+                    <div class="bg-white rounded-lg p-8 border border-warmSand/50 h-full">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="text-3xl font-heading font-bold text-mutedGold">02</span>
+                            <div class="flex-1">
+                                <h3 class="font-heading font-semibold text-charcoal text-xl mb-3">
+                                    We prepare the homes
+                                </h3>
+                                <p class="text-charcoal/70 font-body leading-relaxed">
+                                    All properties are verified, furnished, and move-in ready.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="relative">
+                    <div class="bg-white rounded-lg p-8 border border-warmSand/50 h-full">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="text-3xl font-heading font-bold text-mutedGold">03</span>
+                            <div class="flex-1">
+                                <h3 class="font-heading font-semibold text-charcoal text-xl mb-3">
+                                    Your talent moves in
+                                </h3>
+                                <p class="text-charcoal/70 font-body leading-relaxed">
+                                    End-to-end management eliminates paperwork and stress.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture Form -->
+    <section class="bg-warmSand/50 py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl p-8 md:p-12 shadow-lg border border-warmSand/50">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl sm:text-4xl font-heading font-bold text-forestGreen mb-4">
+                        Get Started Today
+                    </h2>
+                    <p class="text-lg text-charcoal/70 font-body">
+                        Let's discuss how ARRIVIO can support your international relocation needs
+                    </p>
+                </div>
+
+                <div id="form-container">
+                    <form method="post" action="{% url 'core:employers' %}" class="space-y-6" id="employer-form">
+                        {% csrf_token %}
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="p-4 rounded-lg {% if message.tags == 'error' %}bg-red-50 text-red-700{% else %}bg-green-50 text-green-700{% endif %}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="w-full">
+                                <label class="block text-sm font-medium text-earthBrown mb-2">Company Name</label>
+                                <input
+                                    type="text"
+                                    name="companyName"
+                                    placeholder="Acme Corporation"
+                                    required
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-warmSand bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-forestGreen focus:border-forestGreen transition-all duration-200"
+                                >
+                            </div>
+
+                            <div class="w-full">
+                                <label class="block text-sm font-medium text-earthBrown mb-2">Contact Person</label>
+                                <input
+                                    type="text"
+                                    name="contactPerson"
+                                    placeholder="John Doe"
+                                    required
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-warmSand bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-forestGreen focus:border-forestGreen transition-all duration-200"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="w-full">
+                                <label class="block text-sm font-medium text-earthBrown mb-2">Number of Relocations/Year</label>
+                                <input
+                                    type="text"
+                                    name="relocationsPerYear"
+                                    placeholder="10-50"
+                                    required
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-warmSand bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-forestGreen focus:border-forestGreen transition-all duration-200"
+                                >
+                            </div>
+
+                            <div class="w-full">
+                                <label class="block text-sm font-medium text-earthBrown mb-2">Email</label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    placeholder="contact@company.com"
+                                    required
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-warmSand bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-forestGreen focus:border-forestGreen transition-all duration-200"
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 text-lg px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-forestGreen text-white hover:bg-forestGreen/90 focus:ring-2 focus:ring-forestGreen">
+                            Request Partnership
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+

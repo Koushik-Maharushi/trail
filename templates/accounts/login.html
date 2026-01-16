@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-heading font-bold text-forestGreen mb-2">
+                Welcome Back
+            </h1>
+            <p class="text-charcoal/70">
+                Sign in to your AARIVIO account
+            </p>
+        </div>
+
+        <div class="bg-white rounded-lg border border-warmSand/50 p-8 shadow-sm">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-4 p-4 rounded-lg {% if message.tags == 'error' %}bg-red-50 text-red-700{% else %}bg-green-50 text-green-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="post" action="{% url 'accounts:login' %}" class="space-y-6">
+                {% csrf_token %}
+                <div class="w-full">
+                    <label class="block text-sm font-medium text-earthBrown mb-2">Email</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="your.email@example.com"
+                        required
+                        class="w-full px-4 py-3 rounded-lg border-2 border-warmSand bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-forestGreen focus:border-forestGreen transition-all duration-200"
+                    >
+                </div>
+
+                <div class="w-full">
+                    <label class="block text-sm font-medium text-earthBrown mb-2">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        class="w-full px-4 py-3 rounded-lg border-2 border-warmSand bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-forestGreen focus:border-forestGreen transition-all duration-200"
+                    >
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm text-charcoal/70 cursor-pointer">
+                        <input
+                            type="checkbox"
+                            class="w-4 h-4 text-forestGreen border-warmSand rounded focus:ring-forestGreen"
+                        >
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-forestGreen hover:underline">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="w-full px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-forestGreen text-white hover:bg-forestGreen/90 focus:ring-2 focus:ring-forestGreen">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-charcoal/70 text-sm">
+                    Don't have an account? 
+                    <a href="{% url 'accounts:signup' %}" class="text-forestGreen hover:underline font-medium">
+                        Sign up
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

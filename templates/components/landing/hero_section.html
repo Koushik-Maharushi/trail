@@ -1,0 +1,70 @@
+{% load static %}
+
+<section class="relative w-full bg-softWhite pt-[6.75rem] pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Text Content Section - Clean and Separated -->
+        <div class="text-center mb-1 pt-2">
+            <!-- Sub-heading -->
+            <p class="text-sm font-body text-charcoal/60 mb-2">A New Beginning</p>
+            
+            <!-- Main Headline -->
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-heading font-bold text-charcoal leading-tight">
+                Where Your New Life Begins
+            </h1>
+        </div>
+
+        <!-- Video Container Section with Side Elements -->
+        <div class="relative w-full max-w-6xl mx-auto">
+            <!-- Left Side Rounded Rectangle (Partially Visible) -->
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-28 h-[500px] bg-forestGreen/20 rounded-3xl -translate-x-10 z-0 hidden lg:block"></div>
+            
+            <!-- Center Video Container (Main) -->
+            <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="relative w-full aspect-video bg-warmSand">
+                    <video
+                        id="hero-video"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="auto"
+                        class="w-full h-full object-cover"
+                        onloadeddata="this.play()"
+                    >
+                        <source src="{% static 'videos/heroVideo.mp4' %}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+            
+            <script>
+                // Ensure video plays
+                document.addEventListener('DOMContentLoaded', function() {
+                    const video = document.getElementById('hero-video');
+                    if (video) {
+                        video.play().catch(function(error) {
+                            console.log('Video autoplay prevented:', error);
+                            // Try to play on user interaction
+                            document.addEventListener('click', function() {
+                                video.play();
+                            }, { once: true });
+                        });
+                    }
+                });
+            </script>
+            
+            <!-- Right Side Rounded Rectangle (Partially Visible) -->
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-28 h-[500px] bg-forestGreen/20 rounded-3xl translate-x-10 z-0 hidden lg:block"></div>
+        </div>
+
+        <!-- CTA Button - Below Video -->
+        <div class="text-center mt-8">
+            <a href="{% url 'properties:search' %}">
+                <button class="px-6 py-3 text-base font-medium rounded-full shadow-lg bg-forestGreen text-white hover:bg-forestGreen/90 focus:ring-2 focus:ring-forestGreen transition-all duration-200 hover:scale-105">
+                    Find a Home
+                </button>
+            </a>
+        </div>
+    </div>
+</section>
+
